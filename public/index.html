@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ECO SNAP – Al Ain University Environmental Sustainability Day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #122820;
+      --forest-mid: #1f4b38;
+      --emerald: #2e6f51;
+      --sage: #e6efe9;
+      --gold: #c9a24b;
+      --cream: #f4f1ea;
+      --ivory: #fdfcf9;
+      --glass: rgba(253, 252, 249, 0.86);
+      --border: rgba(18, 40, 32, 0.14);
+      --shadow-lg: 0 28px 70px rgba(18, 40, 32, 0.16);
+      --shadow-md: 0 12px 32px rgba(18, 40, 32, 0.11);
+      --danger: #9e3a32;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body, #root {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--cream); color: var(--forest);
+    }
+
+    .app-shell {
+      position: relative; width: 100%; height: 100%;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(31, 75, 56, 0.16), transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(201, 162, 75, 0.18), transparent 45%),
+        radial-gradient(circle at 52% 95%, rgba(46, 111, 81, 0.12), transparent 50%),
+        linear-gradient(135deg, #f7f5ef 0%, #edf1eb 52%, #f4efe4 100%);
+    }
+
+    .ambient-layer {
+      position: absolute; inset: 0; overflow: hidden; z-index: 0; cursor: pointer;
+    }
+    .orb {
+      position: absolute; border-radius: 999px; filter: blur(18px); pointer-events: none;
+      animation: orbFloat 12s ease-in-out infinite;
+    }
+    .orb.a { width: 320px; height: 320px; left: -90px; top: 6%; background: rgba(31, 75, 56, 0.16); }
+    .orb.b { width: 380px; height: 380px; right: -100px; bottom: 4%; background: rgba(201, 162, 75, 0.16); animation-delay: -4s; }
+    .orb.c { width: 240px; height: 240px; left: 54%; top: -70px; background: rgba(46, 111, 81, 0.14); animation-delay: -8s; }
+
+    .drift-icon {
+      position: absolute; font-size: 2rem; opacity: 0.24; pointer-events: none;
+      animation: drift 14s ease-in-out infinite;
+    }
+    .tap-burst {
+      position: absolute; transform: translate(-50%, -50%);
+      font-size: 1.95rem; pointer-events: none; z-index: 2;
+      animation: burst 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(22px, -18px) scale(1.07); }
+    }
+    @keyframes drift {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-22px) rotate(10deg); }
+    }
+    @keyframes burst {
+      0% { opacity: 0; transform: translate(-50%, -40%) scale(0.5); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -155%) scale(1.45) rotate(18deg); }
+    }
+
+    .screen {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 14px 20px; pointer-events: none;
+      animation: fadeSlide 0.32s ease;
+    }
+    .screen > * { pointer-events: auto; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      outline: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 34px 44px;
+      max-width: 760px; width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .logo-slot { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .aau-logo { height: 104px; max-width: 300px; width: auto; object-fit: contain; display: block; }
+    .chip-btn {
+      background: var(--ivory); color: var(--forest);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 16px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--sage); border-color: var(--emerald); }
+
+    .eyebrow { font-size: 0.72rem; letter-spacing: 0.22em; font-weight: 800; color: var(--gold); text-transform: uppercase; margin: 0 0 6px; }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.8rem, 5.8vw, 4.3rem); margin: 0; line-height: 1.03; letter-spacing: -0.02em; color: var(--forest); }
+    .slogan { font-size: 1.06rem; font-weight: 700; letter-spacing: 0.04em; margin: 12px 0 6px; color: var(--forest-mid); }
+    .sub { margin: 0 0 24px; color: #4b6358; font-size: 0.96rem; line-height: 1.5; }
+
+    .btn-primary, .btn-secondary {
+      font-family: inherit; font-weight: 700; letter-spacing: 0.02em;
+      border-radius: 999px; border: none; cursor: pointer;
+      padding: 12px 26px; font-size: 0.92rem;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+      color: var(--ivory); box-shadow: 0 12px 26px rgba(18, 40, 32, 0.24);
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-lg { padding: 17px 40px; font-size: 1.02rem; }
+    .btn-secondary { background: var(--ivory); color: var(--forest); border: 1.5px solid var(--border); box-shadow: var(--shadow-md); }
+    .btn-secondary:hover:not(:disabled) { background: var(--sage); border-color: var(--emerald); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .row { display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+
+    .studio-bar {
+      width: min(96vw, 1080px);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+      background: var(--glass); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 8px 16px; box-shadow: var(--shadow-md);
+    }
+    .studio-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.84rem; }
+    .studio-brand img { height: 26px; width: auto; object-fit: contain; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22); }
+    .meter-wrap { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 700; color: var(--forest-mid); }
+    .meter-track { width: 98px; height: 8px; border-radius: 999px; background: var(--sage); overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), var(--gold)); transition: width 0.28s ease; }
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill { border: 1px solid var(--border); background: var(--ivory); color: var(--forest); border-radius: 999px; padding: 6px 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .pill.active { background: var(--forest); color: var(--ivory); border-color: var(--forest); }
+
+    .viewfinder {
+      position: relative; width: min(86vw, 960px); aspect-ratio: 4 / 3;
+      max-height: 58vh; border-radius: 26px; overflow: hidden;
+      background: #0f1c17; box-shadow: 0 28px 64px rgba(18, 40, 32, 0.26);
+      border: 6px solid rgba(255, 255, 255, 0.92);
+    }
+    .viewfinder.grid-on::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.16) 1px, transparent 1px);
+      background-size: 33.33% 33.33%;
+    }
+    video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    video.mirrored { transform: scaleX(-1); }
+
+    .ar-badge { position: absolute; font-size: 2.35rem; pointer-events: none; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.35)); animation: arFloat 2.8s ease-in-out infinite; }
+    .ar-tl { top: 14px; left: 16px; }
+    .ar-tr { top: 14px; right: 16px; animation-delay: -0.7s; }
+    .ar-bl { bottom: 16px; left: 16px; animation-delay: -1.4s; }
+    .ar-br { bottom: 16px; right: 16px; animation-delay: -2.1s; }
+    @keyframes arFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.08); } }
+
+    .countdown-ring { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(18, 40, 32, 0.3); backdrop-filter: blur(2px); }
+    .countdown-num { width: 148px; height: 148px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka', sans-serif; font-size: 5.5rem; font-weight: 700; color: var(--ivory); background: rgba(18, 40, 32, 0.72); border: 4px solid var(--gold); }
+    .flash-fx { position: absolute; inset: 0; background: #fff; animation: flashOut 0.38s ease-out forwards; pointer-events: none; }
+    @keyframes flashOut { 0% { opacity: 0.96; } 100% { opacity: 0; } }
+
+    .cannon-bar { display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 10px; background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px; box-shadow: var(--shadow-md); }
+    .cannon-label { font-size: 0.72rem; font-weight: 800; color: var(--forest-mid); letter-spacing: 0.08em; text-transform: uppercase; margin-right: 4px; }
+    .cannon-btn { border: none; background: transparent; font-size: 1.32rem; cursor: pointer; padding: 3px 6px; border-radius: 999px; }
+
+    /* Exact ratio-locked stages (Review, Editor, Final) */
+    .exact-stage {
+      height: 66vh;
+      max-width: 92vw;
+      aspect-ratio: var(--media-ratio, 4 / 3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--ivory);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .exact-stage > img,
+    .exact-stage > canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .editor-stack {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between;
+      gap: 8px;
+    }
+    .preview-stage {
+      flex: 1; min-height: 0; width: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .editor-canvas-box {
+      height: 100%;
+      max-height: 70vh;
+      max-width: 96vw;
+      aspect-ratio: var(--media-ratio, 4 / 3);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--ivory);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .editor-canvas-box > canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Compact Horizontal Rectangle 4-Frame Selector Dock */
+    .bottom-dock {
+      width: min(96vw, 1140px);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .frames-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+    .frame-card {
+      position: relative;
+      padding: 6px 8px;
+      min-height: 48px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--ivory);
+      color: var(--forest);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .frame-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--emerald);
+      box-shadow: 0 6px 14px rgba(18, 40, 32, 0.08);
+    }
+    .frame-card.active {
+      border-color: var(--forest);
+      background: var(--sage);
+      box-shadow: 0 8px 18px rgba(18, 40, 32, 0.14);
+      transform: translateY(-1px);
+    }
+    .frame-check {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: var(--ivory);
+      font-size: 0.58rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .frame-card.active .frame-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .frame-swatch {
+      flex: 0 0 64px;
+      height: 34px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .frame-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+      min-width: 0;
+      padding-right: 14px;
+    }
+    .frame-meta strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .frame-meta small {
+      font-size: 0.62rem;
+      color: #4b6358;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bottom-dock .row {
+      margin-top: 0;
+      gap: 10px;
+    }
+    .bottom-dock .btn-primary,
+    .bottom-dock .btn-secondary {
+      padding: 9px 22px;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 960px) {
+      .frames-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .editor-canvas-box {
+        max-height: 56vh;
+      }
+    }
+    @media (max-width: 560px) {
+      .frames-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .editor-canvas-box {
+        max-height: 48vh;
+      }
+    }
+
+    .overlay-msg { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; padding: 28px; color: var(--ivory); background: rgba(15, 28, 23, 0.92); text-align: center; }
+    .email-input { width: 100%; max-width: 440px; padding: 16px 20px; border-radius: 16px; border: 1.5px solid var(--border); font-size: 1.08rem; margin: 12px 0 6px; text-align: center; background: #fff; color: var(--forest); outline: none; }
+    .err { color: var(--danger); font-weight: 700; font-size: 0.92rem; }
+    .privacy { margin-top: 14px; font-size: 0.76rem; color: #5c7063; }
+    .ok-circle { width: 78px; height: 78px; border-radius: 50%; background: linear-gradient(135deg, var(--emerald), var(--forest)); color: var(--ivory); font-size: 2.3rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+    .modal { position: fixed; inset: 0; background: rgba(15, 28, 23, 0.56); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 99; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+    const { useState, useRef, useEffect, useCallback } = React;
+
+    const LOGO_STORAGE_KEY = 'ECO_SNAP_AAU_LOGO_PRO';
+    const CANNON_EMOJIS = ['🌿', '♻️', '💧', '🌍', '✨', '🎓', '🔋', '🐢'];
+
+    const AR_PACKS = [
+      { id: 'none', label: 'Clean', icons: [] },
+      { id: 'recycle', label: 'Recycle', icons: ['♻️', '🗑️', '📦', '🔁'] },
+      { id: 'ocean', label: 'Ocean', icons: ['🌊', '🐳', '🫧', '🪸'] },
+      { id: 'sun', label: 'Solar', icons: ['☀️', '🌻', '⚡', '🌈'] },
+      { id: 'freshman', label: 'AAU Spirit', icons: ['🎓', '💚', '🌱', '✨'] }
+    ];
+
+    const FRAMES = [
+      { id: 'recycle-rally', title: 'Recycle Rally', label: 'Dashed Eco Border', emojis: '♻️🗑️📦🔁', bg: '#E3F3E8', border: '#1B5E3C', pattern: 'dashed', tagBg: '#1B5E3C', tagText: '#FDFCF9', edgeIcons: ['♻️', '🗑️', '📦', '🔁', '🗞️', '♻️'] },
+      { id: 'ocean-squad', title: 'Ocean Squad', label: 'Double Wave Border', emojis: '🌊🐳🫧🪸', bg: '#DCEEF6', border: '#155E75', pattern: 'double', tagBg: '#155E75', tagText: '#F0F9FF', edgeIcons: ['🌊', '🐳', '🫧', '🪸', '🐚', '🌊'] },
+      { id: 'solar-disco', title: 'Solar Disco', label: 'Dotted Sun Border', emojis: '☀️🌻⚡🔋', bg: '#FFF2D2', border: '#B45309', pattern: 'dotted', tagBg: '#92400E', tagText: '#FFFBEB', edgeIcons: ['☀️', '🌻', '⚡', '🔋', '🌈', '☀️'] },
+      { id: 'compost-club', title: 'Compost Club', label: 'Solid Craft Border', emojis: '🪱🍄🥕🪴', bg: '#EFE2D3', border: '#5C3A21', pattern: 'solid', tagBg: '#3F2716', tagText: '#FAF5EE', edgeIcons: ['🪱', '🍄', '🥕', '🪴', '🍂', '🪱'] }
+    ];
+
+    function stripWhiteToCompactPng(img) {
+      const maxDim = 360;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || img.width || 1, img.naturalHeight || img.height || 1));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round((img.naturalWidth || img.width) * scale));
+      c.height = Math.max(1, Math.round((img.naturalHeight || img.height) * scale));
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      const d = ctx.getImageData(0, 0, c.width, c.height);
+      for (let i = 0; i < d.data.length; i += 4) {
+        const r = d.data[i], g = d.data[i + 1], b = d.data[i + 2];
+        if (r > 235 && g > 235 && b > 235) d.data[i + 3] = 0;
+        else if (r > 210 && g > 210 && b > 210) {
+          d.data[i + 3] = Math.round(((235 - (r + g + b) / 3) / 25) * 255);
+        }
+      }
+      ctx.putImageData(d, 0, 0);
+      return c.toDataURL('image/png');
+    }
+
+    function computeExternalBorderDimensions(photoImg) {
+      const iw = photoImg ? (photoImg.naturalWidth || photoImg.videoWidth || 1280) : 1280;
+      const ih = photoImg ? (photoImg.naturalHeight || photoImg.videoHeight || 960) : 960;
+      const padSide = Math.round(iw * 0.11);
+      const padTop = Math.round(ih * 0.10);
+      const padBot = Math.round(ih * 0.16);
+      return { iw, ih, padSide, padTop, padBot, W: iw + padSide * 2, H: ih + padTop + padBot };
+    }
+
+    function renderExternalBorderCanvas(canvas, photoImg, frame, logoImg) {
+      const { iw, ih, padSide, padTop, padBot, W, H } = computeExternalBorderDimensions(photoImg);
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = frame.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      if (photoImg) ctx.drawImage(photoImg, padSide, padTop, iw, ih);
+      else {
+        ctx.fillStyle = '#e5ede7';
+        ctx.fillRect(padSide, padTop, iw, ih);
+      }
+
+      ctx.save();
+      ctx.strokeStyle = frame.border;
+      if (frame.pattern === 'dashed') {
+        ctx.lineWidth = Math.max(8, Math.round(iw * 0.007));
+        ctx.setLineDash([28, 16]);
+        ctx.strokeRect(padSide - 10, padTop - 10, iw + 20, ih + 20);
+      } else if (frame.pattern === 'double') {
+        ctx.lineWidth = Math.max(5, Math.round(iw * 0.0045));
+        ctx.strokeRect(padSide - 8, padTop - 8, iw + 16, ih + 16);
+        ctx.strokeRect(padSide - 22, padTop - 22, iw + 44, ih + 44);
+      } else if (frame.pattern === 'dotted') {
+        ctx.lineWidth = Math.max(9, Math.round(iw * 0.008));
+        ctx.setLineDash([2, 22]);
+        ctx.lineCap = 'round';
+        ctx.strokeRect(padSide - 14, padTop - 14, iw + 28, ih + 28);
+      } else {
+        ctx.lineWidth = Math.max(10, Math.round(iw * 0.009));
+        ctx.strokeRect(padSide - 10, padTop - 10, iw + 20, ih + 20);
+      }
+      ctx.restore();
+
+      const [e0, e1, e2, e3, e4, e5] = frame.edgeIcons;
+      ctx.font = `${Math.round(iw * 0.036)}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(e0, padSide + iw * 0.2, padTop * 0.5);
+      ctx.fillText(e1, padSide + iw * 0.5, padTop * 0.5);
+      ctx.fillText(e2, padSide + iw * 0.8, padTop * 0.5);
+      ctx.fillText(e3, padSide * 0.5, padTop + ih * 0.22);
+      ctx.fillText(e4, padSide * 0.5, padTop + ih * 0.52);
+      ctx.fillText(e5, padSide * 0.5, padTop + ih * 0.82);
+      ctx.fillText(e1, W - padSide * 0.5, padTop + ih * 0.14);
+      ctx.fillText(e4, W - padSide * 0.5, padTop + ih * 0.86);
+
+      ctx.save();
+      ctx.translate(W - padSide * 0.5, padTop + ih * 0.5);
+      ctx.rotate(Math.PI / 2);
+      ctx.fillStyle = frame.tagBg;
+      ctx.beginPath(); ctx.roundRect(-145, -24, 290, 48, 24); ctx.fill();
+      ctx.fillStyle = frame.tagText;
+      ctx.font = `800 ${Math.round(iw * 0.019)}px "Plus Jakarta Sans", Arial, sans-serif`;
+      ctx.fillText('#AAUGoesGreen', 0, 1);
+      ctx.restore();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#122820';
+      ctx.font = `700 ${Math.round(iw * 0.038)}px "Playfair Display", Georgia, serif`;
+      ctx.fillText('ECO SNAP', padSide, H - padBot * 0.62);
+      ctx.fillStyle = frame.border;
+      ctx.font = `800 ${Math.round(iw * 0.017)}px "Plus Jakarta Sans", Arial, sans-serif`;
+      ctx.fillText(`#AAUGoesGreen  •  ${frame.title.toUpperCase()}`, padSide, H - padBot * 0.25);
+
+      if (logoImg) {
+        const lh = padBot * 0.74;
+        const lw = lh * (logoImg.width / (logoImg.height || 1));
+        ctx.drawImage(logoImg, padSide + iw - lw, H - padBot / 2 - lh / 2, lw, lh);
+      }
+      return W / H;
+    }
+
+    function playChime(freq = 660) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(12);
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.32, ctx.currentTime + 0.11);
+        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.17);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.18);
+      } catch {}
+    }
+
+    function useAAULogo() {
+      const [logoUrl, setLogoUrl] = useState(null);
+      const [logoImg, setLogoImg] = useState(null);
+
+      const applySource = useCallback((src, persist = false) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const compactPng = stripWhiteToCompactPng(img);
+            const clean = new Image();
+            clean.onload = () => {
+              setLogoUrl(compactPng);
+              setLogoImg(clean);
+              if (persist) {
+                try { localStorage.setItem(LOGO_STORAGE_KEY, compactPng); } catch {}
+              }
+            };
+            clean.src = compactPng;
+          } catch {
+            setLogoUrl(src);
+            setLogoImg(img);
+          }
+        };
+        img.src = src;
+      }, []);
+
+      useEffect(() => {
+        let saved = null;
+        try { saved = localStorage.getItem(LOGO_STORAGE_KEY); } catch {}
+        if (saved) { applySource(saved, false); return; }
+        const probe = new Image();
+        probe.onload = () => applySource('/logo/aau-logo.png', false);
+        probe.src = '/logo/aau-logo.png';
+      }, [applySource]);
+
+      const uploadLogoFile = (file) => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { if (typeof reader.result === 'string') applySource(reader.result, true); };
+        reader.readAsDataURL(file);
+      };
+
+      return { logoUrl, logoImg, uploadLogoFile };
+    }
+
+    function App() {
+      const { logoUrl, logoImg, uploadLogoFile } = useAAULogo();
+      const fileInputRef = useRef(null);
+
+      const [screen, setScreen] = useState('welcome');
+      const [photo, setPhoto] = useState('');
+      const [photoImg, setPhotoImg] = useState(null);
+      const [photoRatio, setPhotoRatio] = useState(4 / 3);
+      const [frameId, setFrameId] = useState(FRAMES[0].id);
+      const [finalUrl, setFinalUrl] = useState('');
+      const [finalRatio, setFinalRatio] = useState(4 / 3);
+      const [email, setEmail] = useState('');
+      const [errMsg, setErrMsg] = useState('');
+      const [sending, setSending] = useState(false);
+      const [countdown, setCountdown] = useState(null);
+      const [flash, setFlash] = useState(false);
+      const [camErr, setCamErr] = useState('');
+      const [gridOn, setGridOn] = useState(true);
+      const [mirrorOn, setMirrorOn] = useState(true);
+      const [arPackId, setArPackId] = useState('freshman');
+      const [ecoScore, setEcoScore] = useState(45);
+      const [bursts, setBursts] = useState([]);
+      const [resetSec, setResetSec] = useState(10);
+      const [idleModal, setIdleModal] = useState(false);
+
+      const videoRef = useRef(null);
+      const streamRef = useRef(null);
+      const stageCanvasRef = useRef(null);
+
+      const activeFrame = FRAMES.find(f => f.id === frameId) || FRAMES[0];
+      const activeAr = AR_PACKS.find(p => p.id === arPackId) || AR_PACKS[0];
+
+      useEffect(() => {
+        if (screen !== 'editor') return;
+        const raf = requestAnimationFrame(() => {
+          if (!stageCanvasRef.current) return;
+          const ratio = renderExternalBorderCanvas(stageCanvasRef.current, photoImg, activeFrame, logoImg);
+          setPhotoRatio(ratio);
+        });
+        return () => cancelAnimationFrame(raf);
+      }, [screen, photoImg, activeFrame, logoImg]);
+
+      const stopCam = useCallback(() => {
+        if (streamRef.current) { streamRef.current.getTracks().forEach(t => t.stop()); streamRef.current = null; }
+        if (videoRef.current) videoRef.current.srcObject = null;
+      }, []);
+
+      const resetAll = useCallback(() => {
+        stopCam(); setPhoto(''); setPhotoImg(null); setFinalUrl('');
+        setFrameId(FRAMES[0].id); setEmail(''); setErrMsg(''); setSending(false);
+        setCountdown(null); setIdleModal(false); setResetSec(10); setEcoScore(45);
+        setScreen('welcome');
+      }, [stopCam]);
+
+      useEffect(() => {
+        if (screen === 'welcome' || screen === 'success') return;
+        const t = setTimeout(() => setIdleModal(true), 60000);
+        return () => clearTimeout(t);
+      }, [screen, frameId, email, idleModal]);
+
+      useEffect(() => {
+        if (screen !== 'success') return;
+        setResetSec(10);
+        const iv = setInterval(() => {
+          setResetSec(s => { if (s <= 1) { clearInterval(iv); resetAll(); return 0; } return s - 1; });
+        }, 1000);
+        return () => clearInterval(iv);
+      }, [screen, resetAll]);
+
+      const emitEmoji = (x, y, icon) => {
+        const id = Date.now() + Math.random();
+        setBursts(b => [...b.slice(-20), { id, x, y, icon }]);
+        setEcoScore(s => Math.min(100, s + 7));
+        playChime(560 + Math.random() * 260);
+        setTimeout(() => setBursts(b => b.filter(item => item.id !== id)), 900);
+      };
+
+      const spawnBurst = (e) => {
+        const icon = CANNON_EMOJIS[Math.floor(Math.random() * CANNON_EMOJIS.length)];
+        emitEmoji(e.clientX, e.clientY, icon);
+      };
+
+      const fireCannon = (icon) => {
+        const w = window.innerWidth || 800;
+        const h = window.innerHeight || 600;
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => { emitEmoji(w * (0.15 + Math.random() * 0.7), h * (0.25 + Math.random() * 0.55), icon); }, i * 70);
+        }
+      };
+
+      const openCam = async () => {
+        setScreen('camera'); setCamErr('');
+        try {
+          stopCam();
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
+            audio: false
+          });
+          streamRef.current = stream;
+          if (videoRef.current) { videoRef.current.srcObject = stream; await videoRef.current.play(); }
+        } catch { setCamErr('Please allow camera access in your browser settings and tap Try Again.'); }
+      };
+
+      const snap = () => {
+        if (countdown !== null) return;
+        let n = 3; setCountdown(n); playChime(520);
+        const iv = setInterval(() => {
+          n -= 1;
+          if (n > 0) { setCountdown(n); playChime(520 + (3 - n) * 100); }
+          else {
+            clearInterval(iv); setCountdown(null);
+            setFlash(true); playChime(880);
+            setTimeout(() => setFlash(false), 380);
+            const v = videoRef.current; if (!v) return;
+            const c = document.createElement('canvas');
+            c.width = v.videoWidth || 1280; c.height = v.videoHeight || 960;
+            const ctx = c.getContext('2d');
+            if (mirrorOn) { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
+            ctx.drawImage(v, 0, 0, c.width, c.height);
+            const dataUrl = c.toDataURL('image/jpeg', 0.92);
+            setPhoto(dataUrl);
+            const img = new Image();
+            img.onload = () => {
+              const { W, H } = computeExternalBorderDimensions(img);
+              setPhotoRatio(W / H);
+              setPhotoImg(img);
+              stopCam();
+              setScreen('review');
+            };
+            img.src = dataUrl;
+          }
+        }, 900);
+      };
+
+      const finishFrame = () => {
+        const c = stageCanvasRef.current || document.createElement('canvas');
+        const ratio = renderExternalBorderCanvas(c, photoImg, activeFrame, logoImg);
+        setFinalRatio(ratio);
+        setFinalUrl(c.toDataURL('image/jpeg', 0.88));
+        playChime(780);
+        setScreen('final');
+      };
+
+      const sendEmail = async (e) => {
+        e.preventDefault();
+        if (sending) return;
+        const clean = email.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean)) { setErrMsg('Please enter a valid email address.'); return; }
+        setErrMsg(''); setSending(true);
+        try {
+          const r = await fetch('/api/send-photo', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: clean, imageBase64: finalUrl, mimeType: 'image/jpeg' })
+          });
+          const data = await r.json().catch(() => ({}));
+          if (r.ok && data.success) { playChime(880); setScreen('success'); }
+          else { setErrMsg(data.message || 'Could not send email.'); setScreen('error'); }
+        } catch { setErrMsg('Network error while sending email.'); setScreen('error'); }
+        finally { setSending(false); }
+      };
+
+      return (
+        <div className="app-shell">
+          <input ref={fileInputRef} type="file" accept="image/*" style={{ display: 'none' }}
+            onChange={(e) => { const file = e.target.files && e.target.files[0]; if (file) uploadLogoFile(file); e.target.value = ''; }} />
+
+          <div className="ambient-layer" onPointerDown={spawnBurst}>
+            <div className="orb a" /><div className="orb b" /><div className="orb c" />
+            <div className="drift-icon" style={{ left: '6%', top: '24%' }}>🌿</div>
+            <div className="drift-icon" style={{ right: '7%', top: '20%', animationDelay: '-4s' }}>♻️</div>
+            <div className="drift-icon" style={{ left: '12%', bottom: '16%', animationDelay: '-7s' }}>💧</div>
+            <div className="drift-icon" style={{ right: '12%', bottom: '18%', animationDelay: '-2s' }}>🌍</div>
+            {bursts.map(b => <span key={b.id} className="tap-burst" style={{ left: b.x, top: b.y }}>{b.icon}</span>)}
+          </div>
+
+          {screen === 'welcome' && (
+            <main className="screen"><div className="glass-card">
+              <div className="logo-slot">
+                {logoUrl && <img src={logoUrl} alt="Al Ain University" className="aau-logo" />}
+                <button type="button" className="chip-btn" onClick={() => fileInputRef.current && fileInputRef.current.click()}>
+                  AAU LOGO
+                </button>
+              </div>
+              <p className="eyebrow">Al Ain University • #AAUGoesGreen</p>
+              <h1>ECO SNAP</h1>
+              <p className="slogan">Capture a Moment. Celebrate Our Planet.</p>
+              <p className="sub">Interactive sustainability photo studio — strike a pose, choose a curated eco border, and send your keepsake instantly.</p>
+              <button className="btn-primary btn-lg" onClick={() => { playChime(620); openCam(); }}>START EXPERIENCE</button>
+              <p className="privacy">Tap anywhere on the backdrop for an interactive eco burst.</p>
+            </div></main>
+          )}
+
+          {screen === 'camera' && (
+            <main className="screen">
+              <div className="studio-bar">
+                <div className="studio-brand"><span className="live-dot" />{logoUrl && <img src={logoUrl} alt="AAU" />}<span>#AAUGoesGreen STUDIO</span></div>
+                <div className="meter-wrap"><span>Eco Hype {ecoScore}%</span><div className="meter-track"><div className="meter-fill" style={{ width: `${ecoScore}%` }} /></div></div>
+                <div className="pill-group">
+                  {AR_PACKS.map(p => (
+                    <button key={p.id} type="button" className={`pill ${arPackId === p.id ? 'active' : ''}`}
+                      onClick={() => { setArPackId(p.id); setEcoScore(s => Math.min(100, s + 8)); playChime(720); }}>{p.label}</button>
+                  ))}
+                  <button type="button" className={`pill ${gridOn ? 'active' : ''}`} onClick={() => setGridOn(g => !g)}>{gridOn ? 'Grid' : 'No Grid'}</button>
+                  <button type="button" className={`pill ${mirrorOn ? 'active' : ''}`} onClick={() => setMirrorOn(m => !m)}>{mirrorOn ? 'Mirror' : 'Normal'}</button>
+                </div>
+              </div>
+              <div className={`viewfinder ${gridOn ? 'grid-on' : ''}`}>
+                {camErr ? <div className="overlay-msg"><p>{camErr}</p><button className="btn-primary" onClick={openCam}>Try Again</button></div> : (
+                  <>
+                    <video ref={videoRef} playsInline muted autoPlay className={mirrorOn ? 'mirrored' : ''} />
+                    {activeAr.icons.length === 4 && (
+                      <><span className="ar-badge ar-tl">{activeAr.icons[0]}</span><span className="ar-badge ar-tr">{activeAr.icons[1]}</span><span className="ar-badge ar-bl">{activeAr.icons[2]}</span><span className="ar-badge ar-br">{activeAr.icons[3]}</span></>
+                    )}
+                    {flash && <div className="flash-fx" />}
+                    {countdown !== null && <div className="countdown-ring"><div className="countdown-num" key={countdown}>{countdown}</div></div>}
+                  </>
+                )}
+              </div>
+              <div className="cannon-bar">
+                <span className="cannon-label">Burst</span>
+                {CANNON_EMOJIS.map(em => <button key={em} type="button" className="cannon-btn" onClick={() => fireCannon(em)}>{em}</button>)}
+              </div>
+              <div className="row">
+                <button className="btn-secondary" onClick={resetAll}>Cancel</button>
+                <button className="btn-primary btn-lg" onClick={snap} disabled={!!camErr || countdown !== null}>CAPTURE PHOTO</button>
+              </div>
+            </main>
+          )}
+
+          {screen === 'review' && (
+            <main className="screen">
+              <div className="exact-stage" style={{ '--media-ratio': photoRatio }}>
+                <img src={photo} alt="Captured" />
+              </div>
+              <div className="row">
+                <button className="btn-secondary" onClick={openCam}>Retake</button>
+                <button className="btn-primary btn-lg" onClick={() => { playChime(680); setScreen('editor'); }}>CHOOSE FRAME</button>
+              </div>
+            </main>
+          )}
+
+          {screen === 'editor' && (
+            <main className="screen">
+              <div className="editor-stack">
+                <div className="preview-stage">
+                  <div className="editor-canvas-box" style={{ '--media-ratio': photoRatio }}>
+                    <canvas ref={stageCanvasRef} />
+                  </div>
+                </div>
+                <div className="bottom-dock">
+                  <div className="frames-row">
+                    {FRAMES.map(f => {
+                      const borderStyle = f.pattern === 'double' ? `3px double ${f.border}` : `2.5px ${f.pattern} ${f.border}`;
+                      return (
+                        <button
+                          key={f.id}
+                          type="button"
+                          className={`frame-card ${frameId === f.id ? 'active' : ''}`}
+                          onClick={() => { setFrameId(f.id); playChime(620); }}
+                        >
+                          <span className="frame-check" aria-hidden="true">✓</span>
+                          <div className="frame-swatch" style={{ background: f.bg, border: borderStyle }}>
+                            {f.emojis}
+                          </div>
+                          <div className="frame-meta">
+                            <strong>{f.title}</strong>
+                            <small>{f.label}</small>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="row">
+                    <button className="btn-secondary" onClick={openCam}>Retake</button>
+                    <button className="btn-primary" onClick={finishFrame}>Use This Frame</button>
+                  </div>
+                </div>
+              </div>
+            </main>
+          )}
+
+          {screen === 'final' && (
+            <main className="screen">
+              <div className="exact-stage" style={{ '--media-ratio': finalRatio }}>
+                <img src={finalUrl} alt="Final" />
+              </div>
+              <div className="row">
+                <button className="btn-secondary" onClick={() => setScreen('editor')}>Change Frame</button>
+                <button className="btn-secondary" onClick={() => { const a = document.createElement('a'); a.href = finalUrl; a.download = 'AAU_ECO_SNAP_Photo.jpg'; a.click(); playChime(760); }}>Download</button>
+                <button className="btn-primary btn-lg" onClick={() => setScreen('email')}>EMAIL MY PHOTO</button>
+              </div>
+            </main>
+          )}
+
+          {screen === 'email' && (
+            <main className="screen"><form className="glass-card" onSubmit={sendEmail} noValidate>
+              <h2>Take Your Green Memory With You</h2>
+              <p className="sub">Enter your email address and we’ll deliver your high-resolution ECO SNAP photo straight to your inbox.</p>
+              <input type="email" inputMode="email" placeholder="example@aau.ac.ae" value={email} onChange={e => setEmail(e.target.value)} className="email-input" disabled={sending} />
+              {errMsg && <p className="err">{errMsg}</p>}
+              <div className="row">
+                <button type="button" className="btn-secondary" onClick={() => setScreen('final')} disabled={sending}>Back</button>
+                <button type="submit" className="btn-primary btn-lg" disabled={sending}>{sending ? 'Sending...' : 'SEND MY PHOTO'}</button>
+              </div>
+            </form></main>
+          )}
+
+          {screen === 'success' && (
+            <main className="screen"><div className="glass-card">
+              <div className="ok-circle">✓</div>
+              <h2>Your Photo Is on Its Way</h2>
+              <p className="sub">Check your inbox for your ECO SNAP keepsake. Resetting in {resetSec}s...</p>
+              <button className="btn-primary" onClick={resetAll}>Start Next Visitor</button>
+            </div></main>
+          )}
+
+          {screen === 'error' && (
+            <main className="screen"><div className="glass-card">
+              <h2>Couldn’t Send Photograph</h2>
+              <p className="err">{errMsg}</p>
+              <div className="row">
+                <button className="btn-secondary" onClick={() => setScreen('final')}>Back to Photo</button>
+                <button className="btn-primary" onClick={() => setScreen('email')}>Try Again</button>
+              </div>
+            </div></main>
+          )}
+
+          {idleModal && (
+            <div className="modal"><div className="glass-card">
+              <h2>Still there?</h2>
+              <p className="sub">Would you like to continue your ECO SNAP session or start fresh?</p>
+              <div className="row">
+                <button className="btn-secondary" onClick={resetAll}>Start Over</button>
+                <button className="btn-primary" onClick={() => setIdleModal(false)}>Continue</button>
+              </div>
+            </div></div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
